@@ -1,5 +1,5 @@
 import axios from "axios";
-import { SearchListResponse, VideoListResponse } from "../types";
+import { SearchListResponse, VideoListResponse, SearchOrder } from "../types";
 
 const API_KEY =
   process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
@@ -13,7 +13,8 @@ const youtubeClient = axios.create({
 });
 
 export const searchVideos = async (
-  query: string
+  query: string,
+  order: SearchOrder = "relevance"
 ): Promise<SearchListResponse> => {
   try {
     const response = await youtubeClient.get<SearchListResponse>("/search", {
@@ -21,6 +22,7 @@ export const searchVideos = async (
         part: "snippet",
         q: query,
         type: "video",
+        order: order,
         maxResults: 24, // グリッド表示に合わせて調整
       },
     });

@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(),
   useSearchParams: vi.fn(() => ({
-    get: vi.fn(),
+    get: vi.fn().mockReturnValue(null),
   })),
 }));
 
@@ -38,6 +38,8 @@ describe("SearchInput", () => {
     fireEvent.change(input, { target: { value: "test query" } });
     fireEvent.click(button);
 
-    expect(pushMock).toHaveBeenCalledWith("/search?q=test%20query");
+    expect(pushMock).toHaveBeenCalledWith(
+      "/search?q=test%20query&order=relevance"
+    );
   });
 });

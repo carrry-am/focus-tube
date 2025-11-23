@@ -4,13 +4,16 @@ import { SearchResults } from "@/features/search/components/SearchResults";
 import { SearchResultsSkeleton } from "@/features/search/components/SearchResultsSkeleton";
 import Link from "next/link";
 
+import { SearchOrder } from "@/features/search/types";
+
 interface SearchPageProps {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; order?: string }>;
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const { q } = await searchParams;
+  const { q, order } = await searchParams;
   const query = q || "";
+  const searchOrder = (order as SearchOrder) || "relevance";
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -32,10 +35,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       </header>
       <main className="flex-1 container py-6">
         <h2 className="text-2xl font-bold tracking-tight mb-6">
-          Results for "{query}"
+          Results for &quot;{query}&quot;
         </h2>
         <Suspense fallback={<SearchResultsSkeleton />}>
-          <SearchResults query={query} />
+          <SearchResults query={query} order={searchOrder} />
         </Suspense>
       </main>
     </div>

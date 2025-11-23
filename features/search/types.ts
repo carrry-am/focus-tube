@@ -69,3 +69,5 @@ export interface VideoListResponse {
     resultsPerPage: number;
   };
 }
+
+export type SearchOrder = "relevance" | "date" | "viewCount" | "rating";
