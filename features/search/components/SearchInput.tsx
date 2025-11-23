@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -28,16 +28,25 @@ export const SearchInput = ({ className }: SearchInputProps) => {
     (searchParams.get("order") as SearchOrder) || "relevance"
   );
 
+  // queryの最新値を保持するref（useEffectの依存配列にqueryを含めないため）
+  const queryRef = useRef(query);
+  useEffect(() => {
+    queryRef.current = query;
+  }, [query]);
+
   useEffect(() => {
     const q = searchParams.get("q");
     const o = searchParams.get("order") as SearchOrder;
-    if (q !== null && q !== query) {
+
+    // URLのクエリが変更され、かつ現在の入力値と異なる場合のみ更新
+    if (q !== null && q !== queryRef.current) {
       setQuery(q);
     }
-    if (o !== null && o !== order) {
+
+    if (o) {
       setOrder(o);
     }
-  }, [searchParams, query, order]);
+  }, [searchParams]);
 
   const handleSearch = (e?: React.FormEvent) => {
     e?.preventDefault();
